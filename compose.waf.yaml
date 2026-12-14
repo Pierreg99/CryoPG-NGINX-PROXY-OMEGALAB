@@ -1,6 +1,6 @@
 services:
   waf:
-    image: ${OMEGA_WAF_IMAGE:-owasp/modsecurity-crs:4.25.2-nginx-202612130112-lts}
+    image: ${OMEGA_WAF_IMAGE:-owasp/modsecurity-crs:4.25.2-nginx-alpine-202612130112-lts}
     depends_on:
       proxy:
         condition: service_healthy
