@@ -1,0 +1,28 @@
+services:
+  exporter:
+    image: ${OMEGA_PYTHON_IMAGE:-python:3.12-slim}
+    network_mode: service:proxy
+    depends_on: [proxy]
+    user: "65532:65532"
+    volumes:
+      - ./monitoring/exporter.py:/app/exporter.py:ro
+    command: ["python", "/app/exporter.py"]
+  prometheus:
+    image: ${OMEGA_PROMETHEUS_IMAGE:-prom/prometheus:v3.5.0}
+    networks: [lab]
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+  grafana:
+    image: ${OMEGA_GRAFANA_IMAGE:-grafana/grafana:12.1.1}
+    networks: [lab]
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: omega-local-demo
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
