@@ -44,6 +44,6 @@ flowchart LR
 
 ## Delivery status
 
-Foundation extended with local protocol, mTLS and monitoring labs; see [advanced labs](docs/advanced.md) and CI for evidence. Kubernetes, TLS and monitoring have dedicated tests; a live AI provider and production readiness require separate approval. Images use moving tags for development; pin and scan before release. See the [100-phase roadmap](docs/roadmap.md).
+Foundation extended with local protocol, mTLS and monitoring labs; see [advanced labs](docs/advanced.md) and CI for evidence. Kubernetes, TLS and monitoring have dedicated tests; a live AI provider and production readiness require separate approval. Development defaults are tags; use the digest resolver and audit before release. See [edge security design](docs/edge-design.md). See the [100-phase roadmap](docs/roadmap.md).
 
 **DE:** Lokaler Proxy mit zwei Backends, Health-Dashboard, CLI und Sicherheitsdefaults. Keine Produktionsfreigabe. Die [deutsche Masterclass](docs/masterclass-de.md) führt durch alle zwölf Bereiche.

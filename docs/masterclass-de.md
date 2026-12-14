@@ -1,12 +1,12 @@
 # OmegaLab Masterclass — Deutsch
 
-Starte zuerst das lokale Compose-Labor. Jede Lektion enthält eine praktische Aufgabe; dokumentiere echte Ausgaben statt Annahmen.
+Starte zuerst das lokale Compose-Labor mit make up. Jede Lektion enthält eine praktische Aufgabe; dokumentiere echte Ausgaben statt Annahmen.
 
 ## 1. Reverse Proxy
 Route /api/health zu zwei Backends; prüfe die JSON-Antwort.
 
 ```text
-docker compose up -d --wait
+make up
 ```
 
 ## 2. Sicherheit
@@ -31,7 +31,7 @@ docker compose config -q
 ```
 
 ## 5. API-Gateway
-Beobachte 404 und Pfadumschreibung; Authentifizierung und gRPC sind Erweiterungen.
+Beobachte 404 und Pfadumschreibung; lokale Authentifizierung und gRPC-Übungen stehen in advanced.md.
 
 ```text
 curl -i http://127.0.0.1:8080/api/missing
@@ -85,3 +85,6 @@ Räume das Labor auf und dokumentiere Ergebnisse und offene Risiken.
 ```text
 make down
 ```
+
+## Fortgeschrittene Übungen
+Siehe [erweitertes Labor](advanced.md), [Edge-Design](edge-design.md). Browser-, mTLS-, Protokoll-, Monitoring- und Cluster-Tests sind separate Prüfschritte; dokumentiere echte Ergebnisse.

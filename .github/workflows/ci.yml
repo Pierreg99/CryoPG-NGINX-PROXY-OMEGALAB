@@ -67,5 +67,5 @@ jobs:
       - name: Scan immutable references (report only)
         run: |
           while IFS='=' read -r name image; do
-            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.61.1 image --severity HIGH,CRITICAL --exit-code 0 "$image"
+            docker run --rm aquasec/trivy:0.61.1 image --severity HIGH,CRITICAL --exit-code 0 "$image"
           done < local/images.env

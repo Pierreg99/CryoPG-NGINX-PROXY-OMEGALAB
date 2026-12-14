@@ -1,12 +1,12 @@
 # OmegaLab Masterclass — English
 
-Start the local Compose lab first. Each lesson has a practical task; record actual output, not assumed results.
+Start the local Compose lab with make up first. Each lesson has a practical task; record actual output, not assumed results.
 
 ## 1. Reverse Proxy
 Route /api/health to two upstreams; inspect the JSON response.
 
 ```text
-docker compose up -d --wait
+make up
 ```
 
 ## 2. Security
@@ -31,7 +31,7 @@ docker compose config -q
 ```
 
 ## 5. API gateway
-Observe the 404 and path rewriting; authentication and gRPC are extension tasks.
+Observe the 404 and path rewriting; local authentication and gRPC exercises are described in advanced.md.
 
 ```text
 curl -i http://127.0.0.1:8080/api/missing
@@ -85,3 +85,6 @@ Clean up the lab and document observed results and unresolved risks.
 ```text
 make down
 ```
+
+## Advanced exercises
+See [advanced lab](advanced.md), [edge design](edge-design.md). The browser, mTLS, protocols, monitoring and cluster tests are separate gates; report actual results.
