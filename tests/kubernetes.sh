@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-name=omega-ci-$
+name="omega-ci-$(date +%s)-$(od -An -N2 -tu2 /dev/urandom | tr -d ' ')"
 kind create cluster --name "$name" --wait 120s
 trap 'kind delete cluster --name "$name"' EXIT
 kubectl apply --dry-run=server -f <(sed -n '1,/^---$/p' k8s/lab.yaml | head -n -1)

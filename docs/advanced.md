@@ -6,7 +6,7 @@ Run `make up` (generates disposable local basic-auth credentials), then `make ad
 
 Monitoring: `docker compose -f compose.yaml -f compose.monitoring.yaml up -d`; Prometheus on loopback 9090, Grafana on loopback 3000 (admin / omega-local-demo). No public deployment. Run `bash tests/monitoring.sh`. Exporter shares proxy network namespace; do not expose port 9113. Cleanup with all enabled compose files. For basic auth credentials and Grafana, use the public lab password only inside a trusted local machine. Metrics are stub-status counters only; no request payloads.
 
-Kubernetes: `bash tests/kubernetes.sh` creates and deletes a dedicated **local** kind cluster named omega-ci-<pid>. Do not run against production. The Kubernetes deployment is a basic proxy example, not feature parity with Compose.
+Kubernetes: `bash tests/kubernetes.sh` creates and deletes a dedicated **local** kind cluster named omega-ci-<timestamp>-<random>. Do not run against production. The Kubernetes deployment is a basic proxy example, not feature parity with Compose.
 
 Image locking: `bash scripts/resolve-images.sh` resolves immutable digests to ignored local/images.env; review the registry output and use `docker compose --env-file local/images.env ...`. A generated local lock is not a committed reproducible release lock.
 
