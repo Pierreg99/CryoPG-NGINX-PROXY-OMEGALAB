@@ -8,7 +8,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
       - name: Python tests
@@ -41,12 +41,16 @@ jobs:
         run: |
           docker compose -f compose.yaml -f compose.tls.yaml -f compose.monitoring.yaml up -d
           bash tests/monitoring.sh
+      - name: OWASP CRS local WAF
+        run: |
+          docker compose -f compose.yaml -f compose.tls.yaml -f compose.monitoring.yaml -f compose.waf.yaml up -d
+          bash tests/waf.sh
       - name: Logs
         if: failure()
-        run: docker compose -f compose.yaml -f compose.tls.yaml -f compose.monitoring.yaml logs --no-color
+        run: docker compose -f compose.yaml -f compose.tls.yaml -f compose.monitoring.yaml -f compose.waf.yaml logs --no-color
       - name: Cleanup
         if: always()
-        run: docker compose -f compose.yaml -f compose.tls.yaml -f compose.monitoring.yaml down --remove-orphans
+        run: docker compose -f compose.yaml -f compose.tls.yaml -f compose.monitoring.yaml -f compose.waf.yaml down --remove-orphans
   kubernetes:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -59,13 +63,20 @@ jobs:
         run: bash tests/kubernetes.sh
   image-audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Resolve image digests
         run: bash scripts/resolve-images.sh
-      - name: Scan immutable references (report only)
-        run: |
-          while IFS='=' read -r name image; do
-            docker run --rm aquasec/trivy:0.61.1 image --severity HIGH,CRITICAL --exit-code 0 "$image"
-          done < local/images.env
+      - name: Scan immutable references and enforce critical gate
+        run: bash scripts/scan-images.sh
+      - name: Preserve security evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: omega-security-evidence
+          path: |
+            local/images.env
+            local/security/*.json
+          if-no-files-found: warn
+          retention-days: 7

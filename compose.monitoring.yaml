@@ -8,14 +8,14 @@ services:
       - ./monitoring/exporter.py:/app/exporter.py:ro
     command: ["python", "/app/exporter.py"]
   prometheus:
-    image: ${OMEGA_PROMETHEUS_IMAGE:-prom/prometheus:v3.5.0}
+    image: ${OMEGA_PROMETHEUS_IMAGE:-prom/prometheus:v3.17.0}
     networks: [lab, edge]
     ports:
       - "127.0.0.1:9090:9090"
     volumes:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
   grafana:
-    image: ${OMEGA_GRAFANA_IMAGE:-grafana/grafana:12.1.1}
+    image: ${OMEGA_GRAFANA_IMAGE:-grafana/grafana:13.4.0}
     networks: [lab, edge]
     ports:
       - "127.0.0.1:3000:3000"

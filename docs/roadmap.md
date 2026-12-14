@@ -51,7 +51,7 @@ IMPLEMENTED = source or documentation present, not proof of runtime success. PEN
 - 036 · IMPLEMENTED · Design gRPC routing — gRPC h2c route, Empty ping and client test implemented.
 - 037 · IMPLEMENTED · Design authentication — Basic Auth demo with positive and negative tests; not production identity.
 - 038 · IMPLEMENTED · Document trusted proxies
-- 039 · IMPLEMENTED · Design edge WAF — WAF design documented; simple edge method rule implemented, not CRS.
+- 039 · IMPLEMENTED · Official OWASP CRS WAF overlay and smoke test; new runtime verification pending.
 - 040 · IMPLEMENTED · Review traffic — Traffic review documented; runtime tests pending.
 
 ## Wave 5: Containers
@@ -64,8 +64,8 @@ IMPLEMENTED = source or documentation present, not proof of runtime success. PEN
 - 046 · IMPLEMENTED · Kubernetes deployment
 - 047 · IMPLEMENTED · Kubernetes service
 - 048 · IMPLEMENTED · Kubernetes readiness
-- 049 · PENDING · Cluster dry run — Kind server-side dry-run scripted; runtime evidence pending.
-- 050 · PENDING · Cluster integration — Kind integration scripted; runtime evidence pending.
+- 049 · VERIFIED_PRIOR_REVISION · Server-side dry run passed — run 49395528514.
+- 050 · VERIFIED_PRIOR_REVISION · Local Kind integration passed — run 49395528514.
 
 ## Wave 6: Performance
 
@@ -90,7 +90,7 @@ IMPLEMENTED = source or documentation present, not proof of runtime success. PEN
 - 066 · IMPLEMENTED · Avoid DOM injection
 - 067 · IMPLEMENTED · Add timeout
 - 068 · VERIFIED_BASELINE · Check syntax — Original CI 49393863092 passed JavaScript syntax; current revision must retest.
-- 069 · PENDING · Test browser — Playwright browser checks implemented; pending run.
+- 069 · VERIFIED_PRIOR_REVISION · Playwright browser smoke passed — run 49395528514.
 - 070 · IMPLEMENTED · Accessibility review — Live regions and label checks implemented; full accessibility audit not performed.
 
 ## Wave 8: Automation
@@ -127,7 +127,7 @@ IMPLEMENTED = source or documentation present, not proof of runtime success. PEN
 - 094 · IMPLEMENTED · Add cleanup
 - 095 · IMPLEMENTED · Pin dependency digests — four observed container base/service image digests captured for local lab; release lock not approved.
 - 096 · VERIFIED_PRIOR_REVISION · Add image scanning — run 49395034711 completed report-only Trivy scan; HIGH and CRITICAL findings block release.
-- 097 · PENDING · Verify Kubernetes runtime — Kubernetes runtime gate added; pending run.
-- 098 · PENDING · Verify CI result — Original foundation CI passed; current revision pending.
-- 099 · PENDING · Review PR — Author review only; independent PR review pending.
-- 100 · PENDING · Approve release — Human release approval pending; no merge or production deployment.
+- 097 · VERIFIED_PRIOR_REVISION · Kubernetes runtime passed — run 49395528514.
+- 098 · VERIFIED_PRIOR_REVISION · All three baseline CI jobs passed; new hardening revision must retest — run 49395528514.
+- 099 · PENDING · Independent PR review — author review cannot replace independent approval.
+- 100 · BLOCKED · Human release approval — expressly not authorized; security findings must be remediated and verified.
