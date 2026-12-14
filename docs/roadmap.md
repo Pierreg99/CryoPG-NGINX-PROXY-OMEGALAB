@@ -46,7 +46,7 @@ IMPLEMENTED = source or documentation present, not proof of runtime success. PEN
 - 031 · IMPLEMENTED · Configure least connections
 - 032 · IMPLEMENTED · Configure keepalive
 - 033 · IMPLEMENTED · Configure passive failure handling
-- 034 · PENDING · Verify failover — Failover test implemented; current runtime evidence pending.
+- 034 · VERIFIED_PRIOR_REVISION · Verify failover — run 49395034711 passed advanced protocols and failover.
 - 035 · IMPLEMENTED · Design websocket routing — WebSocket route, echo service and client test implemented.
 - 036 · IMPLEMENTED · Design gRPC routing — gRPC h2c route, Empty ping and client test implemented.
 - 037 · IMPLEMENTED · Design authentication — Basic Auth demo with positive and negative tests; not production identity.
@@ -78,7 +78,7 @@ IMPLEMENTED = source or documentation present, not proof of runtime success. PEN
 - 057 · IMPLEMENTED · Add stub status
 - 058 · IMPLEMENTED · Design Prometheus exporter — Prometheus exporter implemented.
 - 059 · IMPLEMENTED · Design Grafana dashboard — Grafana provisioning and dashboard implemented.
-- 060 · PENDING · Collect benchmark evidence — Benchmark included in CI; current measurement pending.
+- 060 · VERIFIED_PRIOR_REVISION · Collect benchmark evidence — run 49395034711: n=20, median 0.33 ms, max 5.72 ms.
 
 ## Wave 7: Studio
 
@@ -125,8 +125,8 @@ IMPLEMENTED = source or documentation present, not proof of runtime success. PEN
 - 092 · IMPLEMENTED · Add smoke tests
 - 093 · IMPLEMENTED · Add syntax checks
 - 094 · IMPLEMENTED · Add cleanup
-- 095 · PENDING · Pin dependency digests — Digest resolver implemented; committed release lock pending.
-- 096 · IMPLEMENTED · Add image scanning — Report-only immutable-reference scan added; pending run.
+- 095 · IMPLEMENTED · Pin dependency digests — four observed container base/service image digests captured for local lab; release lock not approved.
+- 096 · VERIFIED_PRIOR_REVISION · Add image scanning — run 49395034711 completed report-only Trivy scan; HIGH and CRITICAL findings block release.
 - 097 · PENDING · Verify Kubernetes runtime — Kubernetes runtime gate added; pending run.
 - 098 · PENDING · Verify CI result — Original foundation CI passed; current revision pending.
 - 099 · PENDING · Review PR — Author review only; independent PR review pending.

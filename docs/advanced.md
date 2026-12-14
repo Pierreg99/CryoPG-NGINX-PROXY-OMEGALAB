@@ -8,6 +8,6 @@ Monitoring: `docker compose -f compose.yaml -f compose.monitoring.yaml up -d`; P
 
 Kubernetes: `bash tests/kubernetes.sh` creates and deletes a dedicated **local** kind cluster named omega-ci-<timestamp>-<random>. Do not run against production. The Kubernetes deployment is a basic proxy example, not feature parity with Compose.
 
-Image locking: `bash scripts/resolve-images.sh` resolves immutable digests to ignored local/images.env; review the registry output and use `docker compose --env-file local/images.env ...`. A generated local lock is not a committed reproducible release lock.
+Image locking: `bash scripts/resolve-images.sh` resolves immutable digests to ignored local/images.env; review the registry output and use `docker compose --env-file local/images.env ...`. The observed local lab lock is committed at config/images.lab.env: use it with --env-file for reproducibility. It is not a production release lock; see security-evidence.md.
 
 DE: Alle Beispiele sind lokale Übungen. Kein öffentlicher Betrieb, keine produktiven Zugangsdaten, keine Freigabe ohne zusätzliche Härtung. Der Browser-Test prüft grundlegende Bedienung und Labels, keine vollständige Barrierefreiheit.
