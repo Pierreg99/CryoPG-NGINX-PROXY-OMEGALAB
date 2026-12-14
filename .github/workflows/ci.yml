@@ -7,25 +7,65 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
       - name: Python tests
         run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: JavaScript syntax
         run: node --check studio/app.js
+      - name: Prepare local credentials
+        run: bash scripts/init-lab.sh
       - name: Compose configuration
         run: docker compose config -q
       - name: Start
-        run: docker compose up -d --wait --wait-timeout 90
+        run: docker compose up -d --build --wait --wait-timeout 120
       - name: NGINX syntax
         run: docker compose exec -T proxy nginx -t
       - name: Integration smoke checks
         run: bash tests/smoke.sh
+      - name: Advanced protocols and failover
+        run: bash tests/advanced.sh
+      - name: Browser checks
+        run: |
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium
+          node tests/browser.cjs
+      - name: mTLS
+        run: |
+          bash scripts/init-tls.sh
+          docker compose -f compose.yaml -f compose.tls.yaml up -d --wait --force-recreate proxy
+          bash tests/mtls.sh
+      - name: Monitoring
+        run: |
+          docker compose -f compose.yaml -f compose.tls.yaml -f compose.monitoring.yaml up -d
+          bash tests/monitoring.sh
       - name: Logs
         if: failure()
-        run: docker compose logs --no-color
+        run: docker compose -f compose.yaml -f compose.tls.yaml -f compose.monitoring.yaml logs --no-color
       - name: Cleanup
         if: always()
-        run: docker compose down --remove-orphans
+        run: docker compose -f compose.yaml -f compose.tls.yaml -f compose.monitoring.yaml down --remove-orphans
+  kubernetes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+        with:
+          install_only: true
+      - name: Local cluster and API smoke tests
+        run: bash tests/kubernetes.sh
+  image-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve image digests
+        run: bash scripts/resolve-images.sh
+      - name: Scan immutable references (report only)
+        run: |
+          while IFS='=' read -r name image; do
+            docker run --rm aquasec/trivy:0.61.1 image --severity HIGH,CRITICAL --exit-code 0 "$image"
+          done < local/images.env

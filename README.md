@@ -13,7 +13,7 @@
 Prerequisites: Docker with Compose v2, Python 3.10+ and curl.
 
 ```bash
-docker compose up -d --wait
+make up
 curl -fsS http://127.0.0.1:8080/api/health
 make unit
 make validate
@@ -44,6 +44,6 @@ flowchart LR
 
 ## Delivery status
 
-Foundation implemented; runtime evidence is pending CI. Kubernetes, TLS, monitoring integrations and provider-based AI require separate validation. Images use moving tags for development; pin and scan before release. See the [100-phase roadmap](docs/roadmap.md).
+Foundation extended with local protocol, mTLS and monitoring labs; see [advanced labs](docs/advanced.md) and CI for evidence. Kubernetes, TLS and monitoring have dedicated tests; a live AI provider and production readiness require separate approval. Development defaults are tags; a [local lab digest lock](config/images.lab.env) is available. The [security scan evidence](docs/security-evidence.md) includes critical findings; do not deploy to production. See [edge security design](docs/edge-design.md). See the [100-phase roadmap](docs/roadmap.md).
 
 **DE:** Lokaler Proxy mit zwei Backends, Health-Dashboard, CLI und Sicherheitsdefaults. Keine Produktionsfreigabe. Die [deutsche Masterclass](docs/masterclass-de.md) führt durch alle zwölf Bereiche.
