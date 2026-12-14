@@ -11,3 +11,6 @@
 The four registry references emitted by the scan are retained in config/images.lab.env for reproduction of the local test environment. They are NOT approved release images. No production deploy, no full CRS deployment, no external AI provider and no independent security audit. Production release remains blocked until vulnerable dependencies are remediated and a security gate with an appropriate severity policy passes.
 
 DE: Die CI hat kritische Befunde gemeldet. Die festgehaltenen Digests dienen ausschließlich der Reproduzierbarkeit. Keine Freigabe für Produktion.
+
+## Follow-up hardening
+Baseline run 49395528514 additionally confirmed mTLS, monitoring, browser and Kubernetes. See hardening.md for candidate version changes, official CRS overlay and enforced critical-finding gate. Old findings remain open until rescanned; the historic lock is retained for comparison only.
