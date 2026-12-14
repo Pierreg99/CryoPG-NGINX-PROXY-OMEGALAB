@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omega Proxy Studio</title><link rel="stylesheet" href="style.css">
+<main><header><span>CRYOPG / NETWORK ENGINEERING</span><h1>Omega Proxy Studio</h1><p>Local observability and safe configuration preview.</p></header>
+<section class="grid"><article><h2>Gateway health</h2><output id="gateway">Not checked</output></article><article><h2>Upstream health</h2><output id="upstream">Not checked</output></article></section>
+<button id="refresh">Refresh health</button>
+<section><h2>Configuration preview</h2><label>Upstream hostname <input id="host" value="backend-a"></label><label>Port <input id="port" type="number" min="1" max="65535" value="8080"></label><button id="generate">Generate snippet</button><pre id="preview"></pre><p>Preview only. Validate manually before applying. No server writes.</p></section>
+</main><script src="app.js"></script></html>
