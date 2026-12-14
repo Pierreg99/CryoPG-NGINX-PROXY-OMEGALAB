@@ -1,0 +1,31 @@
+name: OmegaLab CI
+on:
+  pull_request:
+  push:
+    branches: [main, 'astra/**']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: JavaScript syntax
+        run: node --check studio/app.js
+      - name: Compose configuration
+        run: docker compose config -q
+      - name: Start
+        run: docker compose up -d --wait --wait-timeout 90
+      - name: NGINX syntax
+        run: docker compose exec -T proxy nginx -t
+      - name: Integration smoke checks
+        run: bash tests/smoke.sh
+      - name: Logs
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Cleanup
+        if: always()
+        run: docker compose down --remove-orphans
