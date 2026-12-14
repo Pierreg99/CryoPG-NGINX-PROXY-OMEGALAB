@@ -14,6 +14,9 @@ def evaluate(directory):
         critical = sum(v.get("Severity") == "CRITICAL" for v in findings)
         high = sum(v.get("Severity") == "HIGH" for v in findings)
         print(f"{name}: HIGH={high}, CRITICAL={critical}")
+        for finding in findings:
+            if finding.get("Severity") == "CRITICAL":
+                print(f"  {finding.get('VulnerabilityID')}: {finding.get('PkgName')} {finding.get('InstalledVersion')} -> {finding.get('FixedVersion') or 'no vendor fix reported'}")
         total += critical
     print(f"Critical findings total (not deduplicated): {total}")
     return int(total != 0)

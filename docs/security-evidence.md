@@ -14,3 +14,7 @@ DE: Die CI hat kritische Befunde gemeldet. Die festgehaltenen Digests dienen aus
 
 ## Follow-up hardening
 Baseline run 49395528514 additionally confirmed mTLS, monitoring, browser and Kubernetes. See hardening.md for candidate version changes, official CRS overlay and enforced critical-finding gate. Old findings remain open until rescanned; the historic lock is retained for comparison only.
+
+## PR #3 audit — 2026-12-14
+[Run 49396428134](https://github.com/Pierreg99/CryoPG-NGINX-PROXY-OMEGALAB/actions/runs/49396428134), artifact 16810357971: NGINX 3 HIGH/0 CRITICAL; Python 56/0; Prometheus 0/0; Grafana 9/0; WAF 69/1; protocols 56/0. Counts are scanner findings, not deduplicated. Prometheus and Grafana upgrades eliminated the previously reported critical findings in these scans.
+The remaining critical finding is CVE-2026-6653, libxml2 2.12.7+dfsg+really2.9.14-2.1+deb13u3 in Debian 13.8; artifact reports no fixed version. Debian tracker: https://security-tracker.debian.org/tracker/CVE-2026-6653 . Switch WAF to the official Alpine variant of the same CRS release: https://hub.docker.com/r/owasp/modsecurity-crs/tags/ . This is a remediation candidate until CI confirms the scan and WAF smoke test; no finding suppressed. The gate now prints critical CVE/package details. High findings still need triage. No automatic release.
